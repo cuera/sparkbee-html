@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1B2A4A;
+  --color-navy-light: #2a3f6a;
+  --color-navy-bg: #E8EDF4;
+  --color-amber: #F5A623;
+  --color-amber-light: #FFF3E0;
+  --color-amber-ring: #FCD34D;
+  --color-teacher-purple: #7C3AED;
+  --color-teacher-bg: #F5F3FF;
+  --color-teacher-border: #C4B5FD;
+  --color-success: #059669;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-info: #2563EB;
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #111827;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c4c4c4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  
+  input, textarea {
+    border: none !important;
+    border-bottom: 1px solid #999 !important;
+    background: transparent !important;
+    min-height: 24px;
+    padding: 2px 0 !important;
+    border-radius: 0 !important;
+  }
+  
+  button { display: none !important; }
+  
+  body { font-size: 11px; }
+  
+  .page-break-before { page-break-before: always; }
+  
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+}
+
+.print-only { display: none; }
+
+/* Stagger animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* Section collapse */
+@keyframes collapseDown {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 2000px; opacity: 1; }
+}
+
+.animate-collapse {
+  animation: collapseDown 0.3s ease forwards;
+  overflow: hidden;
+}
